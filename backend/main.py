@@ -224,7 +224,7 @@ def translator():
     from transformers import AutoTokenizer,AutoModelForSeq2SeqLM
     local=ROOT/'models'/'nllb'
     name=os.getenv('TRANSLATION_MODEL') or (str(local) if (local/'config.json').exists() else 'facebook/nllb-200-distilled-600M')
-    return AutoTokenizer.from_pretrained(name,src_lang='eng_Latn'),AutoModelForSeq2SeqLM.from_pretrained(name,use_safetensors=False)
+    return AutoTokenizer.from_pretrained(name,src_lang='eng_Latn'),AutoModelForSeq2SeqLM.from_pretrained(name,use_safetensors=False,low_cpu_mem_usage=True)
 @app.post('/api/v1/translate')
 def translate(v:Translate,u=Depends(user)):
     if os.getenv('ENABLE_TRANSLATION')!='1': raise HTTPException(503,'Translation model not enabled. Install requirements-ai.txt and set ENABLE_TRANSLATION=1, then restart. See README.')
