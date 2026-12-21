@@ -1,0 +1,277 @@
+[
+  {
+    "contract_id": "synthetic-0-0",
+    "text": "Invoices are due within thirty days.",
+    "label": "Payment"
+  },
+  {
+    "contract_id": "synthetic-0-1",
+    "text": "Fees shall be paid in US dollars.",
+    "label": "Payment"
+  },
+  {
+    "contract_id": "synthetic-0-2",
+    "text": "The client will remit compensation monthly.",
+    "label": "Payment"
+  },
+  {
+    "contract_id": "synthetic-0-3",
+    "text": "Late invoices incur agreed interest.",
+    "label": "Payment"
+  },
+  {
+    "contract_id": "synthetic-0-4",
+    "text": "Milestone payments depend on acceptance.",
+    "label": "Payment"
+  },
+  {
+    "contract_id": "synthetic-1-0",
+    "text": "Copyright in the deliverables transfers after full payment.",
+    "label": "IP ownership"
+  },
+  {
+    "contract_id": "synthetic-1-1",
+    "text": "The developer retains background intellectual property.",
+    "label": "IP ownership"
+  },
+  {
+    "contract_id": "synthetic-1-2",
+    "text": "The client receives a license to the source code.",
+    "label": "IP ownership"
+  },
+  {
+    "contract_id": "synthetic-1-3",
+    "text": "All work product ownership shall be specified.",
+    "label": "IP ownership"
+  },
+  {
+    "contract_id": "synthetic-1-4",
+    "text": "Pre-existing software remains the property of its author.",
+    "label": "IP ownership"
+  },
+  {
+    "contract_id": "synthetic-2-0",
+    "text": "Each party must protect confidential information.",
+    "label": "Confidentiality"
+  },
+  {
+    "contract_id": "synthetic-2-1",
+    "text": "Trade secrets shall not be disclosed to outsiders.",
+    "label": "Confidentiality"
+  },
+  {
+    "contract_id": "synthetic-2-2",
+    "text": "Non-disclosure obligations survive expiration.",
+    "label": "Confidentiality"
+  },
+  {
+    "contract_id": "synthetic-2-3",
+    "text": "Recipients must keep business information secret.",
+    "label": "Confidentiality"
+  },
+  {
+    "contract_id": "synthetic-2-4",
+    "text": "Confidential materials may be shared only with authorized staff.",
+    "label": "Confidentiality"
+  },
+  {
+    "contract_id": "synthetic-3-0",
+    "text": "Aggregate liability is capped at fees paid.",
+    "label": "Liability"
+  },
+  {
+    "contract_id": "synthetic-3-1",
+    "text": "The provider indemnifies the client for certain claims.",
+    "label": "Liability"
+  },
+  {
+    "contract_id": "synthetic-3-2",
+    "text": "Neither party is liable for indirect damages.",
+    "label": "Liability"
+  },
+  {
+    "contract_id": "synthetic-3-3",
+    "text": "Unlimited liability applies to the contractor.",
+    "label": "Liability"
+  },
+  {
+    "contract_id": "synthetic-3-4",
+    "text": "The parties exclude consequential losses.",
+    "label": "Liability"
+  },
+  {
+    "contract_id": "synthetic-4-0",
+    "text": "Either party may terminate with written notice.",
+    "label": "Termination"
+  },
+  {
+    "contract_id": "synthetic-4-1",
+    "text": "This agreement expires at the end of the term.",
+    "label": "Termination"
+  },
+  {
+    "contract_id": "synthetic-4-2",
+    "text": "The client may cancel the engagement.",
+    "label": "Termination"
+  },
+  {
+    "contract_id": "synthetic-4-3",
+    "text": "A material breach may result in termination.",
+    "label": "Termination"
+  },
+  {
+    "contract_id": "synthetic-4-4",
+    "text": "A cure period precedes cancellation.",
+    "label": "Termination"
+  },
+  {
+    "contract_id": "synthetic-5-0",
+    "text": "This agreement is governed by the laws of India.",
+    "label": "Governing law"
+  },
+  {
+    "contract_id": "synthetic-5-1",
+    "text": "California law governs the contract.",
+    "label": "Governing law"
+  },
+  {
+    "contract_id": "synthetic-5-2",
+    "text": "The parties select German substantive law.",
+    "label": "Governing law"
+  },
+  {
+    "contract_id": "synthetic-5-3",
+    "text": "The applicable law shall be specified in writing.",
+    "label": "Governing law"
+  },
+  {
+    "contract_id": "synthetic-5-4",
+    "text": "Construction of this agreement follows the chosen governing law.",
+    "label": "Governing law"
+  },
+  {
+    "contract_id": "synthetic-6-0",
+    "text": "Disputes shall be resolved by arbitration.",
+    "label": "Dispute resolution"
+  },
+  {
+    "contract_id": "synthetic-6-1",
+    "text": "The parties submit claims to the competent courts.",
+    "label": "Dispute resolution"
+  },
+  {
+    "contract_id": "synthetic-6-2",
+    "text": "Mediation is required before litigation.",
+    "label": "Dispute resolution"
+  },
+  {
+    "contract_id": "synthetic-6-3",
+    "text": "The arbitral seat shall be agreed by both parties.",
+    "label": "Dispute resolution"
+  },
+  {
+    "contract_id": "synthetic-6-4",
+    "text": "The forum for disputes is specified herein.",
+    "label": "Dispute resolution"
+  },
+  {
+    "contract_id": "synthetic-7-0",
+    "text": "Personal data must be processed securely.",
+    "label": "Privacy"
+  },
+  {
+    "contract_id": "synthetic-7-1",
+    "text": "The processor shall follow documented instructions.",
+    "label": "Privacy"
+  },
+  {
+    "contract_id": "synthetic-7-2",
+    "text": "Data protection requirements apply to customer records.",
+    "label": "Privacy"
+  },
+  {
+    "contract_id": "synthetic-7-3",
+    "text": "The parties shall report personal data breaches.",
+    "label": "Privacy"
+  },
+  {
+    "contract_id": "synthetic-7-4",
+    "text": "Privacy safeguards govern international data transfers.",
+    "label": "Privacy"
+  },
+  {
+    "contract_id": "synthetic-8-0",
+    "text": "The contractor is responsible for applicable taxes.",
+    "label": "Tax"
+  },
+  {
+    "contract_id": "synthetic-8-1",
+    "text": "Withholding tax documentation shall be provided.",
+    "label": "Tax"
+  },
+  {
+    "contract_id": "synthetic-8-2",
+    "text": "GST treatment will be reviewed by the parties.",
+    "label": "Tax"
+  },
+  {
+    "contract_id": "synthetic-8-3",
+    "text": "Each party pays its own income tax.",
+    "label": "Tax"
+  },
+  {
+    "contract_id": "synthetic-8-4",
+    "text": "Tax residency documentation may be requested.",
+    "label": "Tax"
+  },
+  {
+    "contract_id": "synthetic-9-0",
+    "text": "The provider will deliver the agreed software.",
+    "label": "Scope"
+  },
+  {
+    "contract_id": "synthetic-9-1",
+    "text": "Services include design and implementation.",
+    "label": "Scope"
+  },
+  {
+    "contract_id": "synthetic-9-2",
+    "text": "Deliverables are listed in the statement of work.",
+    "label": "Scope"
+  },
+  {
+    "contract_id": "synthetic-9-3",
+    "text": "The project milestones define the scope.",
+    "label": "Scope"
+  },
+  {
+    "contract_id": "synthetic-9-4",
+    "text": "Changes to work require written approval.",
+    "label": "Scope"
+  },
+  {
+    "contract_id": "synthetic-10-0",
+    "text": "This agreement constitutes the entire agreement.",
+    "label": "Other"
+  },
+  {
+    "contract_id": "synthetic-10-1",
+    "text": "Notices shall be delivered in writing.",
+    "label": "Other"
+  },
+  {
+    "contract_id": "synthetic-10-2",
+    "text": "Headings are for convenience only.",
+    "label": "Other"
+  },
+  {
+    "contract_id": "synthetic-10-3",
+    "text": "Invalid provisions shall be severed.",
+    "label": "Other"
+  },
+  {
+    "contract_id": "synthetic-10-4",
+    "text": "The parties may execute counterparts.",
+    "label": "Other"
+  }
+]

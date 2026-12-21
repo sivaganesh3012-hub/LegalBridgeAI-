@@ -1,0 +1,64 @@
+LEGALBRIDGE AI - VERIFIED RESULTS, 3 DECEMBER 2026
+Environment: Windows x64; Python 3.14.6; Node.js 24.19.0; Chrome headless.
+
+AUTOMATED BACKEND CHECKS: 11 passed (pytest).
+Auth and session revocation; cross-user isolation; PDF/DOCX uploads;
+invalid file rejection; sample risk detection; detailed report download;
+assistant retrieval and contract context; compliance/checklist persistence;
+draft generation; encrypted payload; expiration; deletion; risk negation;
+numbered segmentation; blank-name rejection; self-hosted API documentation.
+One framework warning: Starlette recommends httpx2 for its newer TestClient;
+the installed httpx client successfully completes all tests.
+
+BROWSER CHECKS: passed with zero JavaScript page errors.
+- Registration
+- Sign in
+- Sample analysis
+- PDF report download
+- Contract contextual assistant
+- EU checklist
+- Saved progress
+- Activity log
+- Desktop/mobile
+- DOCX upload
+- Draft document download
+- Model status
+- Sign out
+- Interactive Swagger API documentation loaded with zero page errors.
+- Responsive 390px layout checked for document overflow.
+- Current screenshots included; both pages of the generated PDF visually checked.
+- JavaScript syntax check passed.
+- Windows launcher started the real local server and opened the browser.
+
+ADVANCED MODELS
+- Actual MiniLM embeddings + BM25/RRF retrieval verified in the test environment.
+  FAISS is installed but this machine blocks its native DLL; NumPy exact cosine
+  implements the portable vector search. Core TF-IDF retrieval also verified.
+- NLLB weights downloaded and SHA256 verified:
+  c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42
+- Actual English-to-Tamil inference passed in the existing test environment.
+
+MACHINE LIMITATION
+The fresh project virtual environment is blocked by Windows Application
+Control when loading torch_python.dll, FAISS and PyMuPDF native DLLs.
+Base PDF extraction uses pure-Python pypdf and remains fully operational.
+Optional AI/OCR need a permitted native runtime. No Windows policies were
+modified. Native-runtime behavior can differ across installations.
+
+NOT CLAIMED AS VERIFIED
+LegalBERT training/accuracy (no independent labeled corpus/checkpoint supplied),
+live Ollama generation (no local model), Tesseract OCR, complete translation
+quality, Docker execution, public deployment or legal accuracy certification.
+Risk scores are heuristics and the ML baseline uses synthetic examples.
+
+PORTABLE ZIP
+Contains source, sample files, tests, project guide, requirements and launchers.
+Excludes private data/keys, virtual environments, node_modules and large model
+weights. A fresh extraction requires initial package/model installation.
+
+PREPARED LOCAL ADVANCED APP: PASSED
+The separate START_LegalBridgeAI.bat shortcut uses the verified existing venv
+and locally saved weights, without changing Windows policy. Actual browser
+Tamil translation and BM25 + NumPy exact cosine sentence embeddings + RRF both passed.
+Translation screenshot is included. The local app is running in this mode.
+

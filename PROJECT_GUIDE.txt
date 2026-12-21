@@ -1,0 +1,83 @@
+PROJECT: AI-Powered Cross-Border Legal-Tech Bridge
+Target users: India-based freelancers and startups engaging India/US/EU clients.
+
+PROBLEM AND OBJECTIVE
+International agreements can hide unclear payment, ownership and liability
+terms. The application extracts contract text, presents potential risks with
+evidence, retrieves public legal reference summaries and tracks review tasks.
+
+ARCHITECTURE
+Browser HTML/CSS/JavaScript -> authenticated FastAPI API -> analysis/retrieval
+engine -> encrypted SQLite persistence. All default inference is local.
+Optional integrations: LegalBERT checkpoint, SentenceTransformer embeddings,
+FAISS/NumPy vector search, NLLB translation, Tesseract OCR and local Ollama.
+
+MODULE 1: DOCUMENT INTELLIGENCE
+PDF/DOCX upload (10 MB; PDF max 50 pages; extracted text max 150k characters).
+Portable pypdf text extraction with page positions, numbered clause segmentation, multi-label
+rule categories, obligations/permissions/prohibitions, pattern-based entities,
+jurisdiction detection, synthetic TF-IDF/LogisticRegression predictions.
+Risk rules identify unlimited liability, broad IP assignment, unilateral
+termination and unclear payment timing. Missing-clause signals are explicit.
+Score is the capped sum of unique risk weights; High >=60, Medium >=30,
+Low otherwise. Unlimited liability forces High. Clause score = min(100,3*sum
+of matching weights). These are transparent heuristics, not probabilities.
+
+MODULE 2: LEGAL REASONING AND COMPLIANCE
+11 imported official-source summaries; BM25 and TF-IDF/embedding ranks fused
+using reciprocal rank fusion. Assistant displays source summaries and links.
+Optional Ollama output requires valid inline citation IDs; this checks citation
+structure, not whether each claim is entailed. Contract mode adds matching
+clauses and their configured recommendations without sending private text out.
+Country/entity/data-processing inputs produce review questions and a graph.
+Review progress is saved separately for each user. A reviewed item is not a
+certified legal determination. Sources are imported reference material and
+must be reviewed for current law and applicability before professional use.
+
+MODULE 3: TRUST AND SECURITY
+Argon2 password hashing; JWTs with 30-minute server-side sessions; sign-out
+revokes the active token. Queries and documents are scoped to the signed-in
+user. Contract analysis/checklists use Fernet encryption in SQLite. Keys are
+stored locally in private/: protect this directory. Names/emails and audit
+metadata are not encrypted. Raw uploads are not intentionally saved, though
+the upload framework may spool data temporarily. Contracts expire after 24h;
+background cleanup runs each minute while the server runs, with purge also
+on contract access. Account deletion cascades related rows. Secure physical
+erasure of SQLite pages/backups is not guaranteed. Audit entries contain
+actions, IDs and timestamps, not question or contract text.
+
+OUTPUTS
+Dashboard and risk distribution; clause evidence and recommendations; complete
+PDF screening reports with reference links; saved compliance checklist and
+knowledge relationships; source-grounded assistant; PDF/DOCX draft templates;
+contract history, profile/data deletion and user-specific activity log.
+
+DATA MODEL
+users(id,name,email,password_hash,role,created)
+sessions(jti,user_id,expires)
+contracts(id,user_id,payload[encrypted],created,expires)
+checklists(user_id,payload[encrypted])
+generated(id,user_id,created)
+audit(id,user_id,action,resource,created)
+All child records use foreign keys with ON DELETE CASCADE.
+
+DEVELOPMENT AND TESTING
+Run: python launch.py
+Test: .venv/Scripts/python.exe -m pytest -q (Windows)
+JS: node --check frontend/app.js
+Browser: npm install, then npm run test:e2e (Chrome and a running local server).
+OpenAPI: /openapi.json. Interactive Swagger UI: /docs. Swagger assets are
+self-hosted for compatibility with the strict CSP and offline API review.
+Screenshots are in screenshots/. Browser automation verification is documented
+in TEST_RESULTS.txt. No measured accuracy, precision or recall is invented.
+
+LIMITS AND FUTURE RESEARCH
+Rules and pattern entities can miss paraphrases, negation and complex clauses.
+The included 55 synthetic training examples are a demonstration, not a legal
+benchmark. No labeled real-world dataset or trained LegalBERT weights are
+provided. The corpus is small and not automatically updated. US state law and
+EU member-state contract law are outside current coverage. Optional OCR and
+machine translation need quality review. Public deployment needs HTTPS,
+operational key management, resource isolation, rate limiting and independent
+security/legal review. This deliverable is a local academic prototype.
+

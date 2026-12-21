@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+private/
+.env
+ml/saved_models/
+models/
+node_modules/
+test-artifacts/
+

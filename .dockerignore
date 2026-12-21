@@ -1,0 +1,10 @@
+.venv
+private
+__pycache__
+.git
+ml/saved_models
+models
+node_modules
+test-artifacts
+screenshots
+

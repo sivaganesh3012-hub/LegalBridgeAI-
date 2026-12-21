@@ -1,0 +1,8 @@
+1. Parties. ABC Technologies Inc. of the United States engages Dev Studio Ltd. of India for software development.
+2. Scope. The contractor shall deliver software and source code by 15 January 2027.
+3. Payment. Payment of USD 5000 shall be made at the client's discretion.
+4. Intellectual property. The contractor assigns all rights and intellectual property including pre-existing source code to the client.
+5. Liability. The contractor accepts unlimited liability for any damages arising from the services.
+6. Termination. The client may terminate this agreement at any time without notice.
+7. Confidentiality. The contractor must not disclose confidential information.
+

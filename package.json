@@ -1,0 +1,11 @@
+{
+  "name": "legalbridge-ai-browser-tests",
+  "private": true,
+  "scripts": {
+    "test:e2e": "node tests/browser.e2e.cjs",
+    "test:ai": "node tests/advanced.e2e.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

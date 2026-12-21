@@ -1,0 +1,22 @@
+PRETRAINED MODEL ATTRIBUTION AND SCOPE
+
+Meta / Facebook NLLB-200 distilled 600M
+https://huggingface.co/facebook/nllb-200-distilled-600M
+License: CC-BY-NC 4.0. Research translation model. The model card excludes
+production deployment, domain-specific legal translation and certified
+translation from its intended scope. The UI is a sentence-level research
+experiment. Human bilingual/legal review is necessary for actual agreements.
+
+Sentence Transformers all-MiniLM-L6-v2
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+License: Apache 2.0. Used for local semantic embeddings. It is not a legal
+reasoning model and does not validate legal applicability.
+
+Model cards/license metadata were checked on 3 December 2026.
+Large weights are stored locally under models/ on the prepared PC and are
+excluded from the portable source ZIP. The original model authors retain
+their rights. Review the linked terms before redistributing or deploying.
+
+The optional LegalBERT training code requires an independent labeled dataset.
+No fine-tuned LegalBERT checkpoint or validated legal accuracy is supplied.
+

@@ -1,0 +1,53 @@
+LEGALBRIDGE AI - FINAL YEAR PROJECT
+==================================
+Run the working local application:
+  Double-click run_windows.bat
+  Open http://127.0.0.1:8000
+  Register your own account, then sign in.
+  Click Try sample contract on the Dashboard.
+
+Python 3.14.6 was used for verification on this PC. Internet is required for
+the first dependency installation. The base app needs no API key or Node.js.
+Leave the server terminal open; Ctrl+C stops it.
+
+Demo flow (5-8 minutes):
+1. Register as Freelancer or Startup and sign in.
+2. Analyze the sample, inspect detected risks, entities and clauses.
+3. Download the detailed PDF screening report.
+4. Click Ask about contract and ask "What are the payment terms?".
+5. Upload samples/sample_contract.docx from Analyze contract.
+6. Generate an EU + personal data compliance checklist. Mark an item reviewed.
+7. Navigate away and return: review progress remains saved.
+8. Use Document generator to download an NDA / service / freelance draft.
+9. Inspect Contract history, Activity log and AI model status.
+10. Delete a contract or your account from the UI when finished.
+
+AI FEATURES - READ BEFORE PRESENTING
+The immediately runnable engine combines real BM25 + TF-IDF retrieval,
+a synthetic-data ML clause classifier and explicit risk rules. It does not
+have validated LegalBERT accuracy. LegalBERT needs an independently annotated
+dataset and training; TRAIN_LEGALBERT.bat is provided for that experiment.
+
+RUN_ADVANCED_AI.bat installs local embedding and NLLB translation dependencies.
+Large pretrained weights are downloaded on first use. Tamil/Hindi/German/French
+translation needs NLLB weights and sufficient memory. Models are not included
+in the portable ZIP. FAISS may be blocked by this PC's application-control
+policy; exact NumPy cosine search is implemented for the same embeddings.
+No policy changes or administrator access are needed for the fallback.
+OCR requires an external Tesseract installation and English tessdata.
+Generative answers require a separately installed Ollama model; extractive
+source-grounded answers work immediately without it.
+
+See PROJECT_GUIDE.txt and TEST_RESULTS.txt for implementation and verification.
+This academic application provides screening and educational information,
+not professional legal advice or a compliance certificate.
+
+ON THIS PC: use ../START_LegalBridgeAI.bat to reuse the verified existing
+virtual environment with local NLLB and embedding weights. This shortcut is
+machine-specific and is provided separately from the portable project ZIP.
+The package launcher also supports --use-current when invoked explicitly
+with an existing virtual-environment interpreter.
+
+MACHINE NOTE: Windows Application Control blocks the fresh environment's
+optional PyTorch runtime on this PC. Core features work. See TEST_RESULTS.txt.
+

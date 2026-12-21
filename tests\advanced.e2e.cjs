@@ -1,0 +1,30 @@
+const {chromium}=require('playwright');
+const fs=require('fs');
+process.chdir(require('path').resolve(__dirname,'..'));
+fs.mkdirSync('test-artifacts',{recursive:true});
+(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true});
+ const p=await b.newPage({viewport:{width:1440,height:1000}});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const base='http://127.0.0.1:8000/api/v1';
+ const email='advanced'+Date.now()+'@example.test';
+ let r=await p.request.post(base+'/auth/register',{data:{name:'Advanced Demo',email,password:'AdvancedDemo123!'}});if(r.status()!==201)throw Error(await r.text());
+ r=await p.request.post(base+'/auth/login',{data:{email,password:'AdvancedDemo123!'}});const token=(await r.json()).access_token;
+ const headers={Authorization:'Bearer '+token};
+ await p.addInitScript(t=>sessionStorage.setItem('lb_token',t),token);
+ await p.goto('http://127.0.0.1:8000');
+ await p.locator('[data-page="Translator"]').click();
+ await p.getByLabel('English clause').fill('Payment is due within 30 days.');
+ await p.getByRole('button',{name:'Translate text',exact:true}).click();
+ await p.waitForFunction(()=>/[\u0b80-\u0bff]/.test(document.querySelector('#translation-result')?.textContent||''),{},{timeout:180000});
+ const translation=await p.locator('#translation-result').innerText();
+ await p.screenshot({path:'screenshots/translation.png',fullPage:true});
+ r=await p.request.post(base+'/chat/ask',{headers,data:{question:'What is W-8BEN for an individual freelancer?','country':'US'},timeout:180000});
+ if(r.status()!==200)throw Error(await r.text());const answer=await r.json();
+ if(!answer.method.includes('sentence embeddings'))throw Error(answer.method);
+ if(errors.length)throw Error(errors.join('\n'));
+ await p.request.delete(base+'/users/me',{headers});
+ fs.writeFileSync('test-artifacts/advanced-browser-results.json',JSON.stringify({passed:true,translation,retrieval:answer.method,errors},null,2));
+ await b.close();
+})().catch(e=>{console.error(e);process.exit(1)});
+
