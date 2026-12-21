@@ -232,15 +232,22 @@ def translate(v:Translate,u=Depends(user)):
         try:
             import httpx
             target = {'tam_Taml':'TA','hin_Deva':'HI','deu_Latn':'DE','fra_Latn':'FR'}[v.language]
-            api_host = 'api-free.deepl.com' if deepl_key.endswith(':fx') else 'api.deepl.com'
-            response = httpx.post(f'https://{api_host}/v2/translate',headers={'Authorization':f'DeepL-Auth-Key {deepl_key}'},json={'text':[v.text],'target_lang':target},timeout=30)
+            primary_host = 'api-free.deepl.com' if deepl_key.endswith(':fx') else 'api.deepl.com'
+            other_host = 'api.deepl.com' if primary_host == 'api-free.deepl.com' else 'api-free.deepl.com'
+            payload = {'text':[v.text],'target_lang':target}
+            headers = {'Authorization':f'DeepL-Auth-Key {deepl_key}'}
+            response = httpx.post(f'https://{primary_host}/v2/translate',headers=headers,json=payload,timeout=30)
+            if response.status_code == 403:
+                alternate = httpx.post(f'https://{other_host}/v2/translate',headers=headers,json=payload,timeout=30)
+                if alternate.status_code != 403:
+                    response = alternate
             if response.is_error:
                 try:
                     detail = response.json().get('message', '')
                 except ValueError:
                     detail = ''
                 messages = {
-                    403: 'DeepL rejected the API key or its access permissions. Recheck the key in Render Environment.',
+                    403: f'DeepL rejected the API key on both API endpoints. Recopy the active key from DeepL Account → API Keys & Limits and replace the full Render value. DeepL says: {detail or "key or permission rejected"}',
                     456: 'DeepL API character allowance has been used up. Check API Usage in your DeepL account.',
                     429: 'DeepL rate limit reached. Wait briefly and retry.',
                 }
