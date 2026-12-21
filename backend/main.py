@@ -227,6 +227,17 @@ def translator():
     return AutoTokenizer.from_pretrained(name,src_lang='eng_Latn'),AutoModelForSeq2SeqLM.from_pretrained(name,use_safetensors=False,low_cpu_mem_usage=True)
 @app.post('/api/v1/translate')
 def translate(v:Translate,u=Depends(user)):
+    deepl_key = os.getenv('DEEPL_API_KEY', '').strip()
+    if deepl_key:
+        try:
+            import httpx
+            target = {'tam_Taml':'TA','hin_Deva':'HI','deu_Latn':'DE','fra_Latn':'FR'}[v.language]
+            response = httpx.post('https://api-free.deepl.com/v2/translate',headers={'Authorization':f'DeepL-Auth-Key {deepl_key}'},json={'text':[v.text],'target_lang':target},timeout=30)
+            response.raise_for_status()
+            translated = response.json()['translations'][0]['text']
+            return {'translation':translated,'model':'DeepL API','disclaimer':engine.DISCLAIMER+' Machine translation requires bilingual review.'}
+        except Exception:
+            raise HTTPException(503,'Translation service unavailable. Check the translation API key and monthly usage limit.')
     if os.getenv('ENABLE_TRANSLATION')!='1': raise HTTPException(503,'Translation model not enabled. Install requirements-ai.txt and set ENABLE_TRANSLATION=1, then restart. See README.')
     try:
         import torch
