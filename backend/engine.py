@@ -109,15 +109,22 @@ TF=TfidfVectorizer(ngram_range=(1,2),sublinear_tf=True).fit(DOCS); MATRIX=TF.tra
 TOK=[tokens(d) for d in DOCS]; AVG=sum(map(len,TOK))/len(TOK)
 @lru_cache(maxsize=1)
 def dense_model():
-    from sentence_transformers import SentenceTransformer
-    local=ROOT/'models'/'embeddings'
-    model=SentenceTransformer(os.getenv('EMBEDDING_MODEL') or (str(local) if (local/'config.json').exists() else 'sentence-transformers/all-MiniLM-L6-v2')); vec=np.asarray(model.encode(DOCS,normalize_embeddings=True),dtype='float32'); 
-    try:
-        import faiss
-        index=faiss.IndexFlatIP(vec.shape[1]); index.add(vec); return model,index,'FAISS'
-    except ImportError:
-        # Portable exact cosine search when FAISS has no compatible native runtime.
-        return model,vec,'NumPy exact cosine'
+    # Lightweight latent semantic analysis: dense vectors derived from the
+    # existing TF-IDF knowledge base. This needs no downloaded model or API key.
+    from sklearn.decomposition import TruncatedSVD
+    from sklearn.preprocessing import normalize
+    class LocalDenseEncoder:
+        def __init__(self, vectorizer, reducer):
+            self.vectorizer=vectorizer; self.reducer=reducer
+        def encode(self, texts, normalize_embeddings=True):
+            vectors=self.reducer.transform(self.vectorizer.transform(texts))
+            return normalize(vectors) if normalize_embeddings else vectors
+    components=max(1,min(128,len(DOCS)-1,len(TF.vocabulary_)-1))
+    reducer=TruncatedSVD(n_components=components,n_iter=5,random_state=42)
+    reducer.fit(MATRIX)
+    model=LocalDenseEncoder(TF,reducer)
+    vec=np.asarray(model.encode(DOCS),dtype='float32')
+    return model,vec,'NumPy dense LSA'
 def retrieve(question,country='ALL'):
     allowed=[i for i,s in enumerate(SOURCES) if country=='ALL' or s['country'] in ('IN',country)]
     q=tokens(question); bm=[]
@@ -139,7 +146,7 @@ def retrieve(question,country='ALL'):
         query=TF.transform([question])
         sim=cosine_similarity(query,MATRIX)[0]
         method='BM25 + TF-IDF cosine + RRF (local baseline)'
-    if dense: method=f'BM25 + {backend} sentence embeddings + RRF'
+    if dense: method=f'BM25 + {backend} + RRF'
     a=[i for i,v in sorted(bm,key=lambda x:-x[1]) if v>0]; b=[i for i in sorted(allowed,key=lambda i:-sim[i]) if sim[i]>(.25 if dense else .04)]
     rank={i:sum(1/(60+lst.index(i)+1) for lst in (a,b) if i in lst) for i in set(a+b)}
     return [SOURCES[i] for i in sorted(rank,key=lambda i:(-rank[i],i))[:3]],method
