@@ -233,11 +233,24 @@ def translate(v:Translate,u=Depends(user)):
             import httpx
             target = {'tam_Taml':'TA','hin_Deva':'HI','deu_Latn':'DE','fra_Latn':'FR'}[v.language]
             response = httpx.post('https://api-free.deepl.com/v2/translate',headers={'Authorization':f'DeepL-Auth-Key {deepl_key}'},json={'text':[v.text],'target_lang':target},timeout=30)
-            response.raise_for_status()
+            if response.is_error:
+                try:
+                    detail = response.json().get('message', '')
+                except ValueError:
+                    detail = ''
+                messages = {
+                    403: 'DeepL rejected the API key or its access permissions. Recheck the key in Render Environment.',
+                    456: 'DeepL API character allowance has been used up. Check API Usage in your DeepL account.',
+                    429: 'DeepL rate limit reached. Wait briefly and retry.',
+                }
+                message = messages.get(response.status_code, detail or f'DeepL returned HTTP {response.status_code}.')
+                raise HTTPException(503, message)
             translated = response.json()['translations'][0]['text']
             return {'translation':translated,'model':'DeepL API','disclaimer':engine.DISCLAIMER+' Machine translation requires bilingual review.'}
+        except HTTPException:
+            raise
         except Exception:
-            raise HTTPException(503,'Translation service unavailable. Check the translation API key and monthly usage limit.')
+            raise HTTPException(503,'Could not reach the DeepL translation service. Retry shortly and check DeepL API status.')
     if os.getenv('ENABLE_TRANSLATION')!='1': raise HTTPException(503,'Translation model not enabled. Install requirements-ai.txt and set ENABLE_TRANSLATION=1, then restart. See README.')
     try:
         import torch
