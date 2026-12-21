@@ -2,10 +2,5 @@ services:
   - type: web
     name: legalbridge-ai
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /api/v1/health
-    disk:
-      name: legalbridge-private
-      mountPath: /app/private
-      sizeGB: 1
-
