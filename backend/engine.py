@@ -29,8 +29,9 @@ def extract(filename, blob):
                     if os.getenv('ENABLE_OCR')!='1': raise RuntimeError()
                     import pymupdf as fitz
                     with fitz.open(stream=blob,filetype='pdf') as native:
-                        tp=native[i].get_textpage_ocr(language='eng',dpi=150,full=True)
-                        text=native[i].get_text(textpage=tp)
+                        page = native[i]
+                        tp = page.get_textpage_ocr(language='eng', dpi=150, full=True)
+                        text = page.get_text(textpage=tp)
                 except Exception: warnings.append(f'Page {i+1}: little readable text; OCR requires Tesseract and an available PyMuPDF runtime.')
             pages.append((i+1,text))
     elif ext=='.docx':
