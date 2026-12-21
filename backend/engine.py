@@ -135,8 +135,11 @@ def retrieve(question,country='ALL'):
             else: sim=(query@index.T)[0]
             dense=True
         except Exception: pass
+    if not dense:
+        query=TF.transform([question])
+        sim=cosine_similarity(query,MATRIX)[0]
+        method='BM25 + TF-IDF cosine + RRF (local baseline)'
     if dense: method=f'BM25 + {backend} sentence embeddings + RRF'
-    else: sim=cosine_similarity(TF.transform([question]),MATRIX)[0]; method='BM25 + TF-IDF cosine + RRF (local baseline)' 
     a=[i for i,v in sorted(bm,key=lambda x:-x[1]) if v>0]; b=[i for i in sorted(allowed,key=lambda i:-sim[i]) if sim[i]>(.25 if dense else .04)]
     rank={i:sum(1/(60+lst.index(i)+1) for lst in (a,b) if i in lst) for i in set(a+b)}
     return [SOURCES[i] for i in sorted(rank,key=lambda i:(-rank[i],i))[:3]],method
