@@ -232,7 +232,8 @@ def translate(v:Translate,u=Depends(user)):
         try:
             import httpx
             target = {'tam_Taml':'TA','hin_Deva':'HI','deu_Latn':'DE','fra_Latn':'FR'}[v.language]
-            response = httpx.post('https://api-free.deepl.com/v2/translate',headers={'Authorization':f'DeepL-Auth-Key {deepl_key}'},json={'text':[v.text],'target_lang':target},timeout=30)
+            api_host = 'api-free.deepl.com' if deepl_key.endswith(':fx') else 'api.deepl.com'
+            response = httpx.post(f'https://{api_host}/v2/translate',headers={'Authorization':f'DeepL-Auth-Key {deepl_key}'},json={'text':[v.text],'target_lang':target},timeout=30)
             if response.is_error:
                 try:
                     detail = response.json().get('message', '')
