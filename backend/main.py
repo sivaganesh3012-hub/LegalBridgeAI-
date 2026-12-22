@@ -312,7 +312,7 @@ def pdf_bytes(title,lines):
 def download(data,filename,mime): return Response(data,media_type=mime,headers={'Content-Disposition':f'attachment; filename="{filename}"'})
 @app.get('/api/v1/contracts/{ident}/report')
 def report(ident:str,u=Depends(user)):
-    d=owned(ident,u); lines=[d['filename'],f"Risk: {d['level']} | Score: {d['score']}/100",d['method'],d['disclaimer']]+[f"{f['type']} (+{f['weight']}) | clause {f['clause_id'] or 'not detected'}\n{f['evidence']}\nRecommendation: {f['recommendation']}" for f in d['findings']]+d['warnings']
+    d=owned(ident,u); lines=[d['filename'],f"Risk: {d['level']} | Score: {d['score']}/100",d['method'],'Score limitation: Rule-based heuristics; accuracy has not been validated on a real labeled contract dataset.',d['disclaimer']]+[f"{f['type']} (+{f['weight']}) | clause {f['clause_id'] or 'not detected'}\n{f['evidence']}\nRecommendation: {f['recommendation']}" for f in d['findings']]+d['warnings']
     lines += ['Jurisdictions detected: '+', '.join(d.get('jurisdictions',[])),'Reference summaries (verify applicability and current law)']+[x['title']+' | '+x['section']+' | '+x['url'] for x in d.get('sources',[])]
     lines += ['Extracted entities: '+json.dumps(d['entities'],ensure_ascii=False),'Clause breakdown']+[f"Clause {c['id']} | {', '.join(c['types'])} | {c['modality']} | {c['level']}\n{c['text']}" for c in d['clauses']]
     audit(u['id'],'Report downloaded',ident)
