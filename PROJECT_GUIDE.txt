@@ -22,6 +22,9 @@ termination and unclear payment timing. Missing-clause signals are explicit.
 Score is the capped sum of unique risk weights; High >=60, Medium >=30,
 Low otherwise. Unlimited liability forces High. Clause score = min(100,3*sum
 of matching weights). These are transparent heuristics, not probabilities.
+The risk score uses rules and has not been accuracy-validated against a
+real-world labeled contract dataset. The synthetic TF-IDF classifier is an
+academic baseline and is not a validated risk-prediction model.
 
 MODULE 2: LEGAL REASONING AND COMPLIANCE
 11 imported official-source summaries; BM25 and TF-IDF/embedding ranks fused

@@ -101,7 +101,7 @@ def analyze(pages, warnings=None):
     for code,terms in [('IN',{'india'}),('US',{'united states','usa'}),('EU',{'eu','germany','france'})]:
         if {x.lower() for x in detected}&terms: jurisdictions.append(code)
     sources=[x for x in SOURCES if x['id'] in ('in-contract','in-ip')]
-    return {'sources':sources,'jurisdictions':jurisdictions,'score':score,'level':risk,'clauses':clauses,'findings':found,'entities':entities,'warnings':warnings or [],'method':'Rule-based screening v1; not calibrated probability. Low means few detected signals, not safe.','disclaimer':DISCLAIMER}
+    return {'sources':sources,'jurisdictions':jurisdictions,'score':score,'level':risk,'clauses':clauses,'findings':found,'entities':entities,'warnings':warnings or [],'method':'Rule-based heuristic screening v1; not a probability. No accuracy validation on real labeled contracts. Low means few detected patterns, not safe.','disclaimer':DISCLAIMER}
 
 def tokens(t): return re.findall(r'[a-z0-9]+',t.lower())
 DOCS=[s['title']+' '+s['text']+' '+s['keywords'] for s in SOURCES]
