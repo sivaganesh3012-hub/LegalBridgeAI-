@@ -27,9 +27,14 @@ Use `PORT` to choose a different local port. Stop with Ctrl+C.
 `python launch.py --advanced` installs optional packages and enables embeddings
 and NLLB translation. Model downloads need internet, disk and sufficient RAM.
 FAISS uses exact NumPy cosine search if its native runtime cannot load.
-LegalBERT requires a separately trained checkpoint and independently labeled
-CSV; use `TRAIN_LEGALBERT.bat`. The supplied 55 synthetic examples train only
-an academic TF-IDF/LogisticRegression baseline. No validated accuracy is claimed.
+For local LegalBERT clause classification, run `RUN_LOCAL_LEGALBERT.bat`. It
+downloads a public LegalBERT classifier trained on CUAD and LEDGAR and loads it
+on the local computer. The model predicts clause type only. It does not replace
+the existing rule-based risk findings. Its model card states US commercial
+contract coverage and a custom license, so review the license and jurisdiction
+limits before reuse. The supplied 55 synthetic examples train only an academic
+TF-IDF/LogisticRegression baseline. No accuracy is claimed for LegalBridge's own
+risk score.
 Set `OLLAMA_MODEL` for a separately installed local Ollama model. Set `ENABLE_OCR=1`
 and configure Tesseract/tessdata for scanned-PDF OCR. Optional integrations do
 not silently produce fake translations or pretend to be LegalBERT.

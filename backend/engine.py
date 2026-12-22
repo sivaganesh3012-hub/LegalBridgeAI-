@@ -46,7 +46,13 @@ def extract(filename, blob):
 @lru_cache(maxsize=1)
 def legalbert_pipeline():
     from transformers import pipeline
-    return pipeline("text-classification",model=os.environ["LEGALBERT_MODEL"],tokenizer=os.environ["LEGALBERT_MODEL"])
+    model = os.environ["LEGALBERT_MODEL"]
+    subfolder = os.getenv("LEGALBERT_SUBFOLDER", "").strip()
+    if subfolder:
+        from huggingface_hub import snapshot_download
+        snapshot = Path(snapshot_download(model, local_dir=ROOT / "models" / model, allow_patterns=[f"{subfolder}/*"]))
+        model = str(snapshot / subfolder)
+    return pipeline("text-classification", model=model, tokenizer=model)
 
 def classify(text):
     matches=[k for k,v in CATEGORIES.items() if re.search(v,text,re.I)]

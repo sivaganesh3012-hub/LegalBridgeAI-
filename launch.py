@@ -27,7 +27,7 @@ def main():
         subprocess.check_call([str(python),'-m','pip','install','-r',requirements]); stamp.touch()
     if '--advanced' in sys.argv:
         os.environ['ENABLE_DENSE']='1'; os.environ['ENABLE_TRANSLATION']='1'
-        if (ROOT/'ml/saved_models/legalbert/config.json').exists(): os.environ['LEGALBERT_MODEL']=str(ROOT/'ml/saved_models/legalbert')
+        if not os.environ.get('LEGALBERT_MODEL') and (ROOT/'ml/saved_models/legalbert/config.json').exists(): os.environ['LEGALBERT_MODEL']=str(ROOT/'ml/saved_models/legalbert')
     os.environ.setdefault('HF_HOME',str(ROOT/'models'))
     server=subprocess.Popen([str(python),'-m','uvicorn','backend.main:app','--host','127.0.0.1','--port',str(PORT)])
     def open_when_ready():

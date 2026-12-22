@@ -78,9 +78,19 @@ LIMITS AND FUTURE RESEARCH
 Rules and pattern entities can miss paraphrases, negation and complex clauses.
 The included 55 synthetic training examples are a demonstration, not a legal
 benchmark. No labeled real-world dataset or trained LegalBERT weights are
-provided. The corpus is small and not automatically updated. US state law and
+provided. The assistant uses a small, curated collection of legal source summaries
+covering selected topics for India, the United States and the European Union.
+Worldwide legal coverage and automatic source updates are outside scope. US state law and
 EU member-state contract law are outside current coverage. Optional OCR and
 machine translation need quality review. Public deployment needs HTTPS,
 operational key management, resource isolation, rate limiting and independent
 security/legal review. This deliverable is a local academic prototype.
 
+DEMO VERIFICATION
+Windows Application Control blocked a scikit-learn DLL in the project's .venv.
+The existing ../venv environment passed all 11 pytest checks after the
+missing sample DOCX was restored. Run: ../venv/Scripts/python.exe -m pytest -q
+Separate live Render checks passed for registration and login, sample contract
+analysis and history, Gemini answers, saved compliance checklists, DeepL
+translation, scanned PDF OCR, and PDF/DOCX draft generation. The local test
+block did not prevent those workflows from being demonstrated on Render.
