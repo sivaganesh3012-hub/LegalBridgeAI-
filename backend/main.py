@@ -1,4 +1,4 @@
-import os, io, json, sqlite3, secrets, time, re, asyncio
+import os, io, json, sqlite3, secrets, time, re, asyncio, base64, hashlib, logging
 from pathlib import Path
 from contextlib import contextmanager, asynccontextmanager
 from datetime import datetime, timezone
@@ -35,9 +35,6 @@ if DATABASE_URL:
     import psycopg
     from psycopg.rows import dict_row
     DUPLICATE += (psycopg.errors.UniqueViolation,)
-    if not os.getenv('JWT_SECRET') or not os.getenv('DATA_KEY'):
-        raise RuntimeError('Set JWT_SECRET and DATA_KEY before enabling PostgreSQL.')
-
     class Postgres:
         def __init__(self, connection):
             self.connection = connection
@@ -53,7 +50,14 @@ if DATABASE_URL:
                     self.connection.execute(statement)
 
 KEY=os.getenv('JWT_SECRET') or secret_file('jwt.key',lambda:secrets.token_hex(32).encode()).decode()
-CIPHER=Fernet(os.getenv('DATA_KEY','').encode() or secret_file('data.key',Fernet.generate_key)); PH=PasswordHasher()
+data_key=os.getenv('DATA_KEY','').strip()
+derived_key=base64.urlsafe_b64encode(hashlib.sha256((KEY+'|LegalBridge-data').encode()).digest())
+try:
+    CIPHER=Fernet(data_key.encode()) if data_key else Fernet(derived_key)
+except ValueError:
+    logging.getLogger(__name__).warning('DATA_KEY is invalid. Using a stable key derived from JWT_SECRET.')
+    CIPHER=Fernet(derived_key)
+PH=PasswordHasher()
 DUMMY=PH.hash(secrets.token_hex(16)); DB=PRIVATE/'legalbridge.db'
 @contextmanager
 def db():
