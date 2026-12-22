@@ -119,6 +119,7 @@ class Register(BaseModel):
 class Login(BaseModel):
     email:str=Field(max_length=160); password:str=Field(max_length=128)
 class Ask(BaseModel):
+    use_gemini: bool = False
     contract_id:str|None=Field(default=None,max_length=48)
     question:str=Field(min_length=3,max_length=1000); country:Literal['ALL','US','EU','IN']='ALL'
 class Check(BaseModel):
@@ -134,11 +135,11 @@ class Translate(BaseModel):
 class Generate(BaseModel):
     kind:Literal['NDA','Freelance Agreement','Service Agreement']; provider:str=Field(min_length=2,max_length=120); client:str=Field(min_length=2,max_length=120); scope:str=Field(min_length=3,max_length=1000); payment:str=Field(default='To be agreed',max_length=200); governing_law:str=Field(default='To be reviewed',max_length=120); format:Literal['pdf','docx']='docx'
 @app.get('/api/v1/health')
-def health(): return {'status':'ok','database':'postgresql' if DATABASE_URL else 'sqlite','name':'LegalBridge AI','translation_enabled':os.getenv('ENABLE_TRANSLATION')=='1' or bool(os.getenv('DEEPL_API_KEY','').strip()),'dense_enabled':os.getenv('ENABLE_DENSE')=='1','legalbert_configured':bool(os.getenv('LEGALBERT_MODEL')),'llm_configured':bool(os.getenv('HF_TOKEN','').strip() and os.getenv('HF_CHAT_MODEL','').strip()) or bool(os.getenv('OLLAMA_MODEL')),'ocr_enabled':os.getenv('ENABLE_OCR')=='1','baseline_enabled':True}
+def health(): return {'status':'ok','database':'postgresql' if DATABASE_URL else 'sqlite','name':'LegalBridge AI','translation_enabled':os.getenv('ENABLE_TRANSLATION')=='1' or bool(os.getenv('DEEPL_API_KEY','').strip()),'dense_enabled':os.getenv('ENABLE_DENSE')=='1','legalbert_configured':bool(os.getenv('LEGALBERT_MODEL')),'llm_configured':engine.advanced.gemini_configured() or bool(os.getenv('HF_TOKEN','').strip() and os.getenv('HF_CHAT_MODEL','').strip()) or bool(os.getenv('OLLAMA_MODEL')),'ocr_enabled':os.getenv('ENABLE_OCR')=='1','baseline_enabled':True}
 @app.get('/api/v1/models')
 def models(u=Depends(user)):
     hosted_llm=bool(os.getenv('HF_TOKEN','').strip() and os.getenv('HF_CHAT_MODEL','').strip())
-    return {'baseline':'Active: synthetic-data TF-IDF classifier','risk':'Active: explainable rules, not validated prediction','legalbert':'Configured; actual inference checked during analysis' if os.getenv('LEGALBERT_MODEL') else 'Requires trained checkpoint','dense':'Configured; falls back if unavailable' if os.getenv('ENABLE_DENSE')=='1' else 'TF-IDF fallback active','llm':'Configured Hugging Face hosted model' if hosted_llm else 'Configured local Ollama model' if os.getenv('OLLAMA_MODEL') else 'Extractive answer mode','translation':'DeepL API configured' if os.getenv('DEEPL_API_KEY','').strip() else 'Configured; model loads on first use' if os.getenv('ENABLE_TRANSLATION')=='1' else 'Requires NLLB model download','ocr':'Configured; Tesseract required' if os.getenv('ENABLE_OCR')=='1' else 'Disabled'}
+    return {'baseline':'Active: synthetic-data TF-IDF classifier','risk':'Active: explainable rules, not validated prediction','legalbert':'Configured; actual inference checked during analysis' if os.getenv('LEGALBERT_MODEL') else 'Requires trained checkpoint','dense':'Configured; falls back if unavailable' if os.getenv('ENABLE_DENSE')=='1' else 'TF-IDF fallback active','llm':'Gemini configured for opted-in questions' if engine.advanced.gemini_configured() else 'Configured Hugging Face hosted model' if hosted_llm else 'Configured local Ollama model' if os.getenv('OLLAMA_MODEL') else 'Extractive answer mode','translation':'DeepL API configured' if os.getenv('DEEPL_API_KEY','').strip() else 'Configured; model loads on first use' if os.getenv('ENABLE_TRANSLATION')=='1' else 'Requires NLLB model download','ocr':'Configured; Tesseract required' if os.getenv('ENABLE_OCR')=='1' else 'Disabled'}
 @app.post('/api/v1/auth/register',status_code=201)
 def register(v:Register):
     if len(v.name.strip())<2: raise HTTPException(422,'Enter your name.')
@@ -212,7 +213,7 @@ def dashboard(u=Depends(user)):
     return {'total':len(rows),'high':sum(r['level']=='High' for r in rows),'medium':sum(r['level']=='Medium' for r in rows),'low':sum(r['level']=='Low' for r in rows),'generated':n,'recent':rows[:5]}
 @app.post('/api/v1/chat/ask')
 def ask(v:Ask,u=Depends(user)):
-    result=engine.answer(v.question,v.country)
+    result=engine.answer(v.question,v.country,allow_gemini=v.use_gemini and not v.contract_id)
     if v.contract_id:
         d=owned(v.contract_id,u)
         q=[t for t in engine.tokens(v.question) if t not in {'what','are','the','is','a','an','of','in','on','to','my','this','that','and','for','how','should','i','do','does','can','it','terms','contract'}]; ranked=sorted(d['clauses'],key=lambda c:sum(t in engine.tokens(c['text']) for t in q),reverse=True)

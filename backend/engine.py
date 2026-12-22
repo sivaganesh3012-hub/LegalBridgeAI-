@@ -151,12 +151,15 @@ def retrieve(question,country='ALL'):
     rank={i:sum(1/(60+lst.index(i)+1) for lst in (a,b) if i in lst) for i in set(a+b)}
     return [SOURCES[i] for i in sorted(rank,key=lambda i:(-rank[i],i))[:3]],method
 
-def answer(question,country):
+def answer(question,country,*,allow_gemini=False):
     docs,method=retrieve(question,country)
     if not docs: return {'answer':'The small local knowledge base does not contain enough relevant evidence. Rephrase or consult a professional.','sources':[],'method':method,'disclaimer':DISCLAIMER}
     # Deliberately extractive fallback, no ungrounded LLM output.
     generated=advanced.local_rag(question,docs)
     if generated: return {'answer':generated,'sources':docs,'method':method+' + local Ollama LLM (citation IDs checked; claims require review)','disclaimer':DISCLAIMER}
+    if allow_gemini and advanced.gemini_configured():
+        generated=advanced.hosted_rag(question,docs,gemini=True)
+        if generated: return {'answer':generated,'sources':docs,'method':method+' + Gemini (citation IDs checked; claims require review)','disclaimer':DISCLAIMER}
     generated=advanced.hosted_rag(question,docs)
     if generated: return {'answer':generated,'sources':docs,'method':method+' + hosted Hugging Face LLM (citation IDs checked; claims require review)','disclaimer':DISCLAIMER}
     text='Relevant source summaries:\n\n'+'\n\n'.join(f'[{i+1}] {d["text"]}' for i,d in enumerate(docs))
