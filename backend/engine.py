@@ -157,6 +157,8 @@ def answer(question,country):
     # Deliberately extractive fallback, no ungrounded LLM output.
     generated=advanced.local_rag(question,docs)
     if generated: return {'answer':generated,'sources':docs,'method':method+' + local Ollama LLM (citation IDs checked; claims require review)','disclaimer':DISCLAIMER}
+    generated=advanced.hosted_rag(question,docs)
+    if generated: return {'answer':generated,'sources':docs,'method':method+' + hosted Hugging Face LLM (citation IDs checked; claims require review)','disclaimer':DISCLAIMER}
     text='Relevant source summaries:\n\n'+'\n\n'.join(f'[{i+1}] {d["text"]}' for i,d in enumerate(docs))
     return {'answer':text,'sources':docs,'method':method,'disclaimer':DISCLAIMER}
 
